@@ -1,0 +1,121 @@
+<div class="container">
+    @if (loading()) {
+    <div class="loading-container">
+        <mat-spinner></mat-spinner>
+    </div>
+    } @else if (destination()) {
+
+    <div class="header">
+        <button mat-icon-button routerLink="/destinations">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h1>{{ destination()?.name }}</h1>
+
+        <!-- ← admin buttons بس لو الـ user هو admin -->
+        @if (authService.hasRole('ROLE_ADMIN')) {
+        <div class="admin-actions">
+            <button mat-icon-button color="warn" (click)="deleteDestination()" title="Delete">
+                <mat-icon>delete</mat-icon>
+            </button>
+        </div>
+        }
+    </div>
+
+    <div class="grid">
+
+        <!-- Left -->
+        <div class="left">
+
+            <mat-card class="image-card">
+                <img
+                        [src]="destination()?.imageUrl || 'assets/images/placeholder-destination.jpg'"
+                        [alt]="destination()?.name">
+            </mat-card>
+
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>About {{ destination()?.name }}</mat-card-title>
+                </mat-card-header>
+
+                <mat-card-content>
+
+                    <div class="location">
+                        <mat-icon>location_on</mat-icon>
+                        <span>{{ destination()?.city }}, {{ destination()?.country }}</span>
+                    </div>
+
+                    <p class="description">
+                        {{ destination()?.description || 'No description available.' }}
+                    </p>
+
+                    <div class="categories">
+                        @for (cat of destination()?.categories; track cat) {
+                        <mat-chip>{{ cat }}</mat-chip>
+                        }
+                    </div>
+
+                    <div class="actions">
+                        @if (authService.isAuthenticated()) {
+                        <button mat-raised-button color="primary" (click)="addToTrip()">
+                            <mat-icon>add</mat-icon>
+                            Add to Trip
+                        </button>
+                        } @else {
+                        <button mat-raised-button color="primary" routerLink="/auth/login">
+                            <mat-icon>login</mat-icon>
+                            Login to Add
+                        </button>
+                        }
+                    </div>
+
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <!-- Right -->
+        <div class="right">
+            @if (countryInfo()) {
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>
+                        <img [src]="countryInfo()?.flagUrl" class="flag">
+                        {{ countryInfo()?.name }}
+                    </mat-card-title>
+                </mat-card-header>
+
+                <mat-card-content class="info-grid">
+                    <div>
+                        <span>Capital</span>
+                        <strong>{{ countryInfo()?.capital }}</strong>
+                    </div>
+                    <div>
+                        <span>Region</span>
+                        <strong>{{ countryInfo()?.region }}</strong>
+                    </div>
+                    <div>
+                        <span>Population</span>
+                        <strong>{{ formatNumber(countryInfo()?.population) }}</strong>
+                    </div>
+                    <div>
+                        <span>Currency</span>
+                        <strong>{{ countryInfo()?.currency }}</strong>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+            }
+        </div>
+
+    </div>
+
+    } @else {
+    <mat-card>
+        <mat-card-content>
+            <p>Destination not found</p>
+            <button mat-raised-button routerLink="/destinations">
+                Back
+            </button>
+        </mat-card-content>
+    </mat-card>
+    }
+</div>
+
