@@ -37,6 +37,12 @@ import { AuthService } from '../../../core/services/auth.service';
         </a>
 
         @if (authService.isAuthenticated()) {
+          <!-- ← الـ wishlist link هنا بس للـ logged in users -->
+          <a mat-button routerLink="/wishlist" routerLinkActive="active">
+            <mat-icon>favorite</mat-icon>
+            Wishlist
+          </a>
+
           <a mat-button routerLink="/trips" routerLinkActive="active">
             <mat-icon>card_travel</mat-icon>
             My Trips
@@ -60,6 +66,12 @@ import { AuthService } from '../../../core/services/auth.service';
             <p class="user-name">{{ authService.currentUser()?.firstName }} {{ authService.currentUser()?.lastName }}</p>
             <p class="user-email">{{ authService.currentUser()?.email }}</p>
           </div>
+          <mat-divider></mat-divider>
+          <!-- ← wishlist في الـ user menu كذلك -->
+          <button mat-menu-item routerLink="/wishlist">
+            <mat-icon>favorite</mat-icon>
+            My Wishlist
+          </button>
           <mat-divider></mat-divider>
           <button mat-menu-item (click)="authService.logout()">
             <mat-icon>logout</mat-icon>

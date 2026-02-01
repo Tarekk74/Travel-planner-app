@@ -1,63 +1,110 @@
 <div class="container">
-    <!-- destination-admin-form.component.html -->
     <mat-card style="max-width: 600px; margin: 40px auto; padding: 24px;">
 
-        <mat-card-header>
-            <mat-card-title>Add New Destination</mat-card-title>
-        </mat-card-header>
+    <mat-card-header>
+        <mat-card-title>Add New Destination</mat-card-title>
+    </mat-card-header>
 
-        <mat-card-content>
-            <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="submit()">
 
-                <mat-form-field appearance="outline" style="width:100%">
-                    <mat-label>Name</mat-label>
-                    <input matInput formControlName="name">
-                    <mat-error *ngIf="form.get('name')?.hasError('required')">Name is required</mat-error>
-                </mat-form-field>
+            <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="name">
+                <mat-error *ngIf="form.get('name')?.hasError('required')">Name is required</mat-error>
+            </mat-form-field>
 
-                <mat-form-field appearance="outline" style="width:100%">
-                    <mat-label>Description</mat-label>
-                    <textarea matInput rows="4" formControlName="description"></textarea>
-                    <mat-error *ngIf="form.get('description')?.hasError('minlength')">Min 20 characters</mat-error>
-                </mat-form-field>
+            <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>Description</mat-label>
+                <textarea matInput rows="4" formControlName="description"></textarea>
+                <mat-error *ngIf="form.get('description')?.hasError('minlength')">Min 20 characters</mat-error>
+            </mat-form-field>
 
-                <mat-form-field appearance="outline" style="width:100%">
-                    <mat-label>Country</mat-label>
-                    <input matInput formControlName="country">
-                    <mat-error *ngIf="form.get('country')?.hasError('required')">Country is required</mat-error>
-                </mat-form-field>
+            <!-- Country field with autocomplete suggestions -->
+            <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>Country</mat-label>
+                <input matInput formControlName="country" [matAutocomplete]="countriesAuto"
+                       placeholder="Start typing to search...">
+                <mat-spinner matSuffix *ngIf="suggestionsLoading()" diameter="20"></mat-spinner>
+                <mat-error *ngIf="form.get('country')?.hasError('required')">Country is required</mat-error>
 
-                <mat-form-field appearance="outline" style="width:100%">
-                    <mat-label>City</mat-label>
-                    <input matInput formControlName="city">
-                </mat-form-field>
+                <mat-autocomplete #countriesAuto="matAutocomplete">
+                    @for (suggestion of filteredSuggestions(); track suggestion.country) {
+                    <mat-option [value]="suggestion.country" (click)="onSuggestionSelected(suggestion)">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <!-- Flag from suggestion -->
+                            <img [src]="suggestion.profileImageUrl" style="width:30px; height:20px; object-fit:cover;">
+                            <div>
+                                <div style="font-weight:500;">{{ suggestion.country }}</div>
+                                <div style="font-size:0.75rem; color:#888;">
+                                    Capital: {{ suggestion.capital }} &middot; Region: {{ suggestion.region }}
+                                </div>
+                            </div>
+                        </div>
+                    </mat-option>
+                    }
+                </mat-autocomplete>
+            </mat-form-field>
 
-                <mat-form-field appearance="outline" style="width:100%">
-                    <mat-label>Image URL</mat-label>
-                    <input matInput formControlName="imageUrl">
-                </mat-form-field>
+            <!-- Auto-filled fields from suggestion -->
+            <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>Capital</mat-label>
+                <input matInput formControlName="capital" placeholder="Auto-filled from suggestion">
+            </mat-form-field>
 
-                <mat-form-field appearance="outline" style="width:100%">
-                    <mat-label>Category</mat-label>
-                    <mat-select formControlName="category">
-                        <mat-option *ngFor="let c of categories" [value]="c">
-                            {{ c }}
-                        </mat-option>
-                    </mat-select>
-                    <mat-error *ngIf="form.get('category')?.hasError('required')">Pick a category</mat-error>
-                </mat-form-field>
+            <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>City</mat-label>
+                <input matInput formControlName="city" placeholder="Auto-filled from suggestion">
+            </mat-form-field>
 
-                <p class="error" style="color:red" *ngIf="error()">{{ error() }}</p>
+            <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>Region</mat-label>
+                <input matInput formControlName="region" placeholder="Auto-filled from suggestion">
+            </mat-form-field>
 
-                <button
-                        mat-raised-button
-                        color="primary"
-                        type="submit"
-                        [disabled]="loading() || form.invalid">
-                    {{ loading() ? 'Creating...' : 'Create Destination' }}
-                </button>
+            <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>Population</mat-label>
+                <input matInput type="number" formControlName="population" placeholder="Auto-filled from suggestion">
+            </mat-form-field>
 
-            </form>
-        </mat-card-content>
-    </mat-card>
+            <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>Currency</mat-label>
+                <input matInput formControlName="currency" placeholder="Auto-filled from suggestion">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>Image URL</mat-label>
+                <input matInput formControlName="imageUrl" placeholder="Auto-filled from suggestion">
+                <!-- Image preview -->
+                @if (form.get('imageUrl')?.value) {
+                <div style="margin-top:8px;">
+                    <img [src]="form.get('imageUrl')?.value"
+                         style="width:100%; max-height:150px; object-fit:cover; border-radius:4px;">
+                </div>
+                }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" style="width:100%">
+                <mat-label>Category</mat-label>
+                <mat-select formControlName="category">
+                    <mat-option *ngFor="let c of categories" [value]="c">
+                        {{ c }}
+                    </mat-option>
+                </mat-select>
+                <mat-error *ngIf="form.get('category')?.hasError('required')">Pick a category</mat-error>
+            </mat-form-field>
+
+            <p style="color:red;" *ngIf="error()">{{ error() }}</p>
+
+            <button
+                    mat-raised-button
+                    color="primary"
+                    type="submit"
+                    [disabled]="loading() || form.invalid">
+                {{ loading() ? 'Creating...' : 'Create Destination' }}
+            </button>
+
+        </form>
+    </mat-card-content>
+</mat-card>
 </div>

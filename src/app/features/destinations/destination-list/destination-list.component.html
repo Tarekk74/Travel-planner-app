@@ -1,11 +1,30 @@
 <div class="container">
     <h1>Explore Destinations</h1>
 
-    <div class="destinations-grid">
-        <mat-card>
+    <div class="destinations-grid" *ngIf="destinations.length; else empty">
+        <mat-card
+                class="destination-card"
+                *ngFor="let dest of destinations"
+                [routerLink]="['/destinations', dest.id]"
+        >
+            <img
+                    mat-card-image
+                    [src]="dest.imageUrl || 'assets/images/placeholder-destination.jpg'"
+                    [alt]="dest.name"
+            />
+
             <mat-card-content>
-                <p>Destinations will appear here</p>
+                <h3>{{ dest.name }}</h3>
+                <p>{{ dest.city }}, {{ dest.country }}</p>
             </mat-card-content>
         </mat-card>
     </div>
+
+    <ng-template #empty>
+        <mat-card>
+            <mat-card-content>
+                <p>No destinations found</p>
+            </mat-card-content>
+        </mat-card>
+    </ng-template>
 </div>

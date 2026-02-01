@@ -22,6 +22,10 @@ public class DestinationController {
     private final DestinationService destinationService;
 
     // ================= PUBLIC =================
+    @GetMapping
+    public Page<Destination> getApprovedDestinations(Pageable pageable) {
+        return destinationService.getApprovedDestinations(pageable);
+    }
 
     @GetMapping("/destinations")
     public ResponseEntity<Page<DestinationResponse>> getDestinations(

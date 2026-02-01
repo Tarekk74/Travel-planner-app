@@ -50,12 +50,15 @@ public class DestinationService {
                 .map(this::mapToResponse)
                 .toList();
     }
+    public Page<Destination> getApprovedDestinations(Pageable pageable) {
+        return destinationRepository.findByApprovedTrue(pageable);
+    }
 
     // ================= ADMIN =================
 
     public DestinationResponse createDestination(DestinationRequest request) {
         Destination destination = mapToEntity(request);
-        destination.setApproved(false); // admin يراجعها
+        destination.setApproved(true); // admin يراجعها
         destination.setRating(0.0);
 
         return mapToResponse(destinationRepository.save(destination));
@@ -115,5 +118,6 @@ public class DestinationService {
                 .profileImageUrl(destination.getProfileImageUrl())
                 .build();
     }
+
 }
 

@@ -77,7 +77,7 @@ import { AuthService } from '../../../core/services/auth.service';
 
                 <div class="rating">
                   <mat-icon class="star-icon">star</mat-icon>
-                  <span>{{ dest.averageRating | number:'1.1-1' }} ({{ dest.reviewCount }})</span>
+                 <span>{{ dest.rating || 0 | number:'1.1-1' }}</span>
                 </div>
               </mat-card-content>
             </mat-card>

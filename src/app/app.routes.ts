@@ -9,7 +9,6 @@ export const routes: Routes = [
     pathMatch: 'full'
   },
 
-  // ================= AUTH =================
   {
     path: 'auth/login',
     loadComponent: () =>
@@ -22,23 +21,29 @@ export const routes: Routes = [
       import('./features/auth/register/register.component')
         .then(m => m.RegisterComponent)
   },
-
-  // ================= PUBLIC =================
-  {
-    path: 'destinations',
-    loadComponent: () =>
-      import('./features/destinations/destination-list/destination-list.component')
-        .then(m => m.DestinationListComponent)
-  },
-  {
+{
     path: 'destinations/:id',
     loadComponent: () =>
       import('./features/destinations/destination-detail/destination-detail.component')
         .then(m => m.DestinationDetailComponent)
   },
 
-  // ================= ADMIN =================
-  // ← /admin/destinations/new بيـ load الـ form (بيجي قبل :id عشان مش يـ match كـ id)
+
+  {
+    path: 'destinations',
+    loadComponent: () =>
+      import('./features/destinations/destination-list/destination-list.component')
+        .then(m => m.DestinationListComponent)
+  },
+
+{
+    path: 'wishlist',
+    loadComponent: () =>
+      import('./features/destinations/wishlist/wishlist.component')
+        .then(m => m.WishlistComponent),
+    canActivate: [authGuard]  // ← بس للـ logged in users
+  },
+
   {
     path: 'admin/destinations/new',
     loadComponent: () =>

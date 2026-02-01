@@ -4,6 +4,15 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Destination, DestinationRequest, DestinationCategory } from '../models/destination.model';
 
+export interface DestinationSuggestion {
+  country: string;
+  capital: string | null;
+  region: string;
+  population: number;
+  currency: string | null;
+  profileImageUrl: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class DestinationService {
   private apiUrl = `${environment.apiUrl}/destinations`;
@@ -11,7 +20,7 @@ export class DestinationService {
 
   constructor(private http: HttpClient) {}
 
-
+  // ================= PUBLIC =================
 
   getAllDestinations(): Observable<Destination[]> {
     return this.http.get<Destination[]>(this.apiUrl);
@@ -42,6 +51,7 @@ export class DestinationService {
     return this.http.get<Destination[]>(`${this.apiUrl}/top-rated`, { params });
   }
 
+  // ================= ADMIN =================
 
   createDestination(request: DestinationRequest): Observable<Destination> {
     return this.http.post<Destination>(this.adminApiUrl, request);
@@ -53,5 +63,13 @@ export class DestinationService {
 
   deleteDestination(id: number): Observable<void> {
     return this.http.delete<void>(`${this.adminApiUrl}/${id}`);
+  }
+
+  /**
+   * Fetches destination suggestions from REST Countries API via backend
+   * Endpoint: GET /api/admin/destinations/suggestions
+   */
+  getSuggestions(): Observable<DestinationSuggestion[]> {
+    return this.http.get<DestinationSuggestion[]>(`${this.adminApiUrl}/suggestions`);
   }
 }

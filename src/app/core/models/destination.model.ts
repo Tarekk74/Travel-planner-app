@@ -1,37 +1,47 @@
 export interface Destination {
   id: number;
   name: string;
+  description: string;
   country: string;
+  capital?: string;
   city?: string;
-  description?: string;
-  latitude?: number;
-  longitude?: number;
-  categories: DestinationCategory[];
+  region?: string;
+  population?: number;
+  currency?: string;
   imageUrl?: string;
-  averageRating: number;
-  reviewCount: number;
-  createdAt: Date;
-  updatedAt: Date;
+  categories?: DestinationCategory[];
+  approved?: boolean;
+  rating?: number;
+}
+
+export interface DestinationRequest {
+  name: string;
+  description: string;
+  country: string;
+  capital?: string;
+  city?: string;
+  region?: string;
+  population?: number;
+  category?: DestinationCategory;
+  currency?: string;
+  imageUrl?: string;
+  flagUrl?: string;
+  categories?: DestinationCategory[];
+}
+
+export interface DestinationSuggestion {
+  country: string;
+  capital: string | null;
+  region: string;
+  population: number;
+  currency: string | null;
+  profileImageUrl: string;
 }
 
 export enum DestinationCategory {
   BEACH = 'BEACH',
   MOUNTAIN = 'MOUNTAIN',
   CITY = 'CITY',
-  HISTORICAL = 'HISTORICAL',
-  NATURE = 'NATURE',
   ADVENTURE = 'ADVENTURE',
-  CULTURAL = 'CULTURAL',
-  RELAXATION = 'RELAXATION'
-}
-
-export interface DestinationRequest {
-  name: string;
-  country: string;
-  city?: string;
-  description?: string;
-  latitude?: number;
-  longitude?: number;
-  categories: DestinationCategory[];
-  imageUrl?: string;
+  CULTURAL = 'CULTURAL'
 }
